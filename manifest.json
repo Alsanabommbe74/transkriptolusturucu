@@ -1,13 +1,13 @@
 {
   "name": "Ders Transkript",
   "short_name": "Transkript",
-  "description": "Uzun ders kayıtları için otomatik parçalamalı Gemini transkript uygulaması",
+  "description": "Uzun ders kayıtları için ergonomik, toplu işlem destekli ses-metin uygulaması",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b1120",
-  "theme_color": "#0f172a",
+  "background_color": "#101214",
+  "theme_color": "#101214",
   "icons": [
     {
       "src": "./icon-192.png",

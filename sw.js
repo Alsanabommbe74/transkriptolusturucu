@@ -1,4 +1,4 @@
-const CACHE_NAME = "ders-transkript-v1";
+const CACHE_NAME = "ders-transkript-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -24,10 +24,20 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
-  // Never intercept Gemini API calls
   if (url.origin !== self.location.origin) return;
+
+  // Network-first: always pull latest index.html when online, fallback to cache offline
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    fetch(event.request)
+      .then((response) => {
+        if (response && response.status === 200) {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
